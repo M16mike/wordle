@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worldle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>WORLDLE</h1>
+            <div class="header-controls">
+                <button type="button" class="icon-btn" id="stats-btn" aria-label="Statistics">📊</button>
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Light or dark">🌓</button>
+                <button type="button" class="icon-btn" id="settings-btn" aria-label="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-icon">🏆</span> Wins <span id="wins">0</span></div>
+            <div class="stat-item"><span class="stat-icon">🎮</span> Games <span id="games">0</span></div>
+            <div class="stat-item"><span class="stat-icon">🔥</span> Streak <span id="streak">0</span></div>
+        </div>
+
+        <div id="board"></div>
+        <div id="message" role="status"></div>
+
+        <div id="keyboard">
+            <div class="key-row"><button type="button" data-key="Q">Q</button><button type="button" data-key="W">W</button><button type="button" data-key="E">E</button><button type="button" data-key="R">R</button><button type="button" data-key="T">T</button><button type="button" data-key="Y">Y</button><button type="button" data-key="U">U</button><button type="button" data-key="I">I</button><button type="button" data-key="O">O</button><button type="button" data-key="P">P</button></div>
+            <div class="key-row"><button type="button" data-key="A">A</button><button type="button" data-key="S">S</button><button type="button" data-key="D">D</button><button type="button" data-key="F">F</button><button type="button" data-key="G">G</button><button type="button" data-key="H">H</button><button type="button" data-key="J">J</button><button type="button" data-key="K">K</button><button type="button" data-key="L">L</button></div>
+            <div class="key-row"><button type="button" id="enter-key">Enter</button><button type="button" data-key="Z">Z</button><button type="button" data-key="X">X</button><button type="button" data-key="C">C</button><button type="button" data-key="V">V</button><button type="button" data-key="B">B</button><button type="button" data-key="N">N</button><button type="button" data-key="M">M</button><button type="button" id="delete-key" aria-label="Delete">⌫</button></div>
+        </div>
+
+        <div class="action-buttons">
+            <button type="button" id="hint-btn">💡 Hint</button>
+            <button type="button" id="reset-btn">🔄 New Game</button>
+        </div>
+    </main>
+
+    <div class="modal hidden" id="stats-modal">
+        <div class="modal-content">
+            <h2>Statistics</h2>
+            <div class="stat-grid">
+                <div><span class="stat-label">Games</span><span id="stat-games">0</span></div>
+                <div><span class="stat-label">Win rate</span><span id="stat-winrate">0</span></div>
+                <div><span class="stat-label">Streak</span><span id="stat-streak">0</span></div>
+                <div><span class="stat-label">Best streak</span><span id="stat-maxstreak">0</span></div>
+            </div>
+            <button type="button" id="share-btn">📋 Share result</button>
+            <button type="button" id="close-modal">Close</button>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="settings-modal">
+        <div class="modal-content settings-content">
+            <h2>Settings</h2>
+            <div class="setting-group">
+                <label>Theme</label>
+                <div class="theme-picker">
+                    <button type="button" class="theme-btn" data-theme="dark" style="background:#15132b" aria-label="dark theme">🌙</button>
+                    <button type="button" class="theme-btn" data-theme="light" style="background:#eef1ff" aria-label="light theme">☀️</button>
+                    <button type="button" class="theme-btn" data-theme="ocean" style="background:#0b4f75" aria-label="ocean theme">🌊</button>
+                    <button type="button" class="theme-btn" data-theme="forest" style="background:#24502e" aria-label="forest theme">🌲</button>
+                    <button type="button" class="theme-btn" data-theme="sunset" style="background:#c8506a" aria-label="sunset theme">🌅</button>
+                    <button type="button" class="theme-btn" data-theme="neon" style="background:#1d1d42" aria-label="neon theme">⚡</button>
+                </div>
+            </div>
+            <button type="button" id="close-settings">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
